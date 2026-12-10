@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE Florals & Juice Bar | Cold-pressed juice and flowers in downtown Oakville</title>
+<meta name="description" content="Cold-pressed juice and hand-tied flowers at 315 Lakeshore Rd E, downtown Oakville. Same-day delivery across the GTA when you order by 6 pm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/j-heartbeet.webp">
+<style>
+/* Sizes are rem/vw so the page keeps its proportions at any browser zoom. */
+:root{
+  --sign:#78a2bb;      /* the storefront sign */
+  --sign-deep:#3f6680; /* text-safe version of the sign blue */
+  --ink:#1b1d1f;
+  --paper:#f3f5f6;
+  --line:#c9d3d9;
+  --serif:"Bodoni Moda", "Didot", serif;
+  --sans:"Schibsted Grotesk", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{font-size:max(15px, 1.11vw);scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.01em}
+.wrap{padding-inline:4vw}
+:focus-visible{outline:2px solid var(--sign-deep);outline-offset:3px}
+
+/* Top line and nav */
+.notice{background:var(--sign);text-align:center;font-size:.85rem;padding:.55rem 4vw}
+.notice a{font-weight:600;text-decoration:none}
+nav{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:.6rem 4vw;background:var(--paper);position:sticky;top:0;z-index:10}
+nav .logo{width:7.2rem;height:auto;mix-blend-mode:multiply}
+nav ul{display:flex;gap:2.2rem;list-style:none;padding:0;font-size:.95rem}
+nav ul a{text-decoration:none;padding-block:.3rem;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}
+nav ul a:hover{background-size:100% 1px}
+.call{font-weight:600;text-decoration:none;border:1px solid var(--ink);padding:.6rem 1.1rem;white-space:nowrap;transition:background .2s,color .2s}
+.call:hover{background:var(--ink);color:var(--paper)}
+.call:active{transform:translateY(1px)}
+
+/* Hero: two halves, the logo's two Es meet at the seam */
+.hero{display:grid;grid-template-rows:1fr auto;height:calc(100dvh - 7.8rem);min-height:36rem}
+.halves{position:relative;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.half{position:relative;display:block;color:#fff;text-decoration:none;overflow:hidden}
+.half img{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.half:hover img{transform:scale(1.03)}
+.half span{position:absolute;z-index:1;bottom:1.4rem;font-size:1rem;font-weight:500;padding:.2rem 0;border-bottom:1px solid rgb(255 255 255 / .7);text-shadow:0 1px 8px rgb(0 0 0 / .35)}
+.half.j span{left:4vw}
+.half.f span{right:4vw}
+.half.j img{object-position:50% 70%}
+.half::after{content:"";position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(transparent,rgb(20 20 22 / .55));pointer-events:none}
+.seam{position:absolute;left:50%;top:0;translate:-50% 0;background:var(--sign);padding:.9rem 1.6rem .8rem;pointer-events:none}
+.seam img{width:9vw;height:auto;mix-blend-mode:multiply}
+.hero-text{display:grid;grid-template-columns:1.7fr 1fr;align-items:end;gap:4vw;padding:2.2rem 4vw 2.4rem}
+.hero-text h1{font-size:3.1rem}
+.hero-text p{font-size:1.05rem;max-width:30rem;margin-bottom:1.1rem}
+
+/* Juice shelf: the bottle photos share one coral backdrop, so they sit edge to edge */
+.juice{padding-block:6rem 0}
+.juice-head{display:flex;align-items:end;justify-content:space-between;gap:3rem;margin-bottom:2.2rem}
+.juice-head h2{font-size:4.2rem}
+.juice-head p{max-width:34rem;margin-top:1rem}
+.arrows{display:flex;gap:.5rem}
+.arrows button{font:inherit;font-size:1.3rem;width:3rem;height:3rem;border:1px solid var(--ink);background:none;cursor:pointer;color:var(--ink)}
+.arrows button:hover{background:var(--ink);color:var(--paper)}
+.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:21vw;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:4vw;scroll-padding-inline:4vw}
+.shelf::-webkit-scrollbar{display:none}
+.bottle{scroll-snap-align:start}
+.bottle .ph{aspect-ratio:2/3;overflow:hidden}
+.bottle .tx{padding:1.1rem 1.4rem 0 0}
+.bottle h3{font-size:1.6rem}
+.bottle .ing{font-size:.88rem;color:#4b5156;min-height:2.6em;margin:.25rem 0 .7rem}
+.sizes{display:flex;gap:1.4rem;font-size:.9rem}
+.sizes b{font-weight:600}
+.mini{margin-top:3.2rem;padding-block:2rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 2.4rem;border-top:1px solid var(--line)}
+.mini h3{font-size:1.7rem;margin-right:auto}
+
+/* Office orders: a real price picker built from the bottle tiers */
+.office{display:grid;grid-template-columns:38vw 1fr;margin-top:5rem;background:#b0000e;color:#fff}
+.office .ph{min-height:42rem}
+.office .panel{padding:5rem 6vw;display:flex;flex-direction:column;justify-content:center;gap:1.6rem}
+.office h2{font-size:3.6rem}
+.office p{max-width:32rem}
+.picker label{display:block;font-size:.9rem;margin-bottom:.8rem}
+.picker input{width:100%;accent-color:#fff;height:2rem}
+.readout{display:flex;align-items:baseline;gap:2rem;margin-top:.8rem}
+.readout .n{font-family:var(--serif);font-size:5rem;line-height:1}
+.readout .t{font-size:1.4rem}
+.readout .each{opacity:.85;font-size:.95rem}
+.office .call{border-color:#fff;align-self:flex-start}
+.office .call:hover{background:#fff;color:#b0000e}
+.platters{font-size:.92rem;opacity:.92;border-top:1px solid rgb(255 255 255 / .35);padding-top:1.2rem}
+
+/* Flower wall: bouquets held against the same brick wall, joined into one */
+.flowers{padding-block:7rem 0}
+.flowers .wrap h2{font-size:4.2rem}
+.flowers .wrap p{max-width:38rem;margin:1rem 0 2.4rem}
+.wall{display:grid;grid-template-columns:repeat(6,1fr)}
+.wall figure{position:relative;aspect-ratio:3/4;overflow:hidden}
+.wall figure::before{content:"";position:absolute;inset:0 0 auto;height:40%;background:linear-gradient(rgb(20 20 22 / .55),transparent);z-index:1;pointer-events:none}
+.wall figcaption{position:absolute;z-index:2;left:1.1rem;top:1rem;right:1rem;color:#fff;text-shadow:0 1px 10px rgb(0 0 0 / .55)}
+.wall figcaption b{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.45rem;line-height:1.15;padding-bottom:.1em}
+.wall figcaption span{font-size:.85rem}
+.wall img{transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.wall figure:hover img{transform:scale(1.04)}
+.budget{display:grid;grid-template-columns:1fr 1.4fr;gap:4vw;align-items:center;padding-block:3.4rem}
+.budget h3{font-size:2.2rem}
+.budget p{margin-top:.6rem;max-width:30rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0}
+.chips span{display:block;padding:.65rem 1.1rem;border:1px solid var(--ink);transition:background .2s,color .2s}
+.chips input:checked + span{background:var(--ink);color:var(--paper)}
+.chips input:focus-visible + span{outline:2px solid var(--sign-deep);outline-offset:3px}
+.budget-out{margin-top:1.1rem;font-size:.95rem;min-height:1.5em}
+
+/* Statement piece: a mirrored layout, like the logo */
+.statement{display:grid;grid-template-columns:1fr 40vw 1fr;align-items:center;gap:3vw;padding:7rem 4vw}
+.statement .l{text-align:right}
+.statement .big{font-family:var(--serif);font-size:4.6rem;line-height:1}
+.statement small{display:block;font-size:.95rem;margin-top:.8rem}
+.statement .ph{aspect-ratio:1}
+.statement .more{grid-column:1/-1;text-align:center;font-size:.95rem;color:#4b5156;margin-top:1rem}
+
+/* Their own words */
+.story{background:var(--sign);display:grid;grid-template-columns:1fr 34vw;gap:6vw;padding:6rem 4vw 0;margin-top:2rem}
+.story h2{font-size:4rem;margin-bottom:2rem}
+.story .letter{font-family:var(--serif);font-size:1.45rem;line-height:1.45;max-width:38rem}
+.story .letter p+p{margin-top:1.1rem}
+.story .sig{font-style:italic;margin-top:1.6rem}
+.story .ph{aspect-ratio:3/4;margin-bottom:-4rem;position:relative;z-index:1}
+
+/* Delivery: printed-menu leaders */
+.delivery{display:grid;grid-template-columns:1fr 1.6fr;gap:6vw;padding:10rem 4vw 6rem}
+.delivery h2{font-size:3.6rem}
+.delivery .note{margin-top:1.2rem;max-width:24rem}
+.rates{list-style:none;padding:0}
+.rates li{display:flex;align-items:baseline;gap:1rem;padding-block:.9rem}
+.rates .place{font-family:var(--serif);font-size:2rem;line-height:1.1}
+.rates .place small{display:block;font-family:var(--sans);font-size:.85rem;color:#4b5156;margin-top:.25rem}
+.rates i{flex:1;border-bottom:2px dotted #8b979f;transform:translateY(-.35rem);min-width:2rem}
+.rates b{font-family:var(--serif);font-size:2rem;font-weight:500}
+
+/* Visit */
+.front{height:38vw;overflow:hidden}
+.front img{object-position:50% 30%}
+footer{border-top:1px solid var(--line);padding:4.5rem 4vw 2.4rem;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:4vw}
+footer .addr{font-family:var(--serif);font-size:3rem;line-height:1.05}
+footer .addr a{text-decoration:none}
+footer .addr a:hover{text-decoration:underline;text-decoration-thickness:1px}
+footer h3{font-family:var(--sans);font-size:.95rem;font-weight:600;margin-bottom:.6rem}
+footer p,footer li{font-size:.95rem}
+footer ul{list-style:none;padding:0}
+footer .logo{width:8rem;height:auto;mix-blend-mode:multiply;margin-top:2rem}
+footer .fine{grid-column:1/-1;font-size:.8rem;color:#5b646a;display:flex;justify-content:space-between;gap:2rem;padding-top:2rem}
+
+/* Entrance: the two halves slide together and meet at the seam */
+@media (prefers-reduced-motion:no-preference){
+  .half.j img{animation:inL 1.3s cubic-bezier(.16,1,.3,1) both}
+  .half.f img{animation:inR 1.3s cubic-bezier(.16,1,.3,1) both}
+  @keyframes inL{from{translate:-6% 0}}
+  @keyframes inR{from{translate:6% 0}}
+  .seam{animation:fade 1s ease both .7s}
+  @keyframes fade{from{opacity:0}}
+  .rise{opacity:0;translate:0 1.6rem;transition:opacity .9s cubic-bezier(.16,1,.3,1),translate .9s cubic-bezier(.16,1,.3,1)}
+  .rise.in{opacity:1;translate:0 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Phones: everything stacks, the halves stay side by side */
+@media (max-width:767px){
+  nav ul{display:none}
+  nav .logo{width:5.6rem}
+  .call{padding:.5rem .8rem;font-size:.9rem}
+  .hero{height:auto;min-height:0}
+  .halves{height:44vh}
+  .seam img{width:22vw}
+  .hero-text{grid-template-columns:1fr;gap:1.2rem;padding-block:1.8rem}
+  .hero-text h1{font-size:2.5rem}
+  .juice-head{flex-direction:column;align-items:start}
+  .juice-head h2,.flowers .wrap h2{font-size:3rem}
+  .arrows{display:none}
+  .shelf{grid-auto-columns:62vw}
+  .office{grid-template-columns:1fr}
+  .office .ph{min-height:0;aspect-ratio:4/5}
+  .office .panel{padding:3rem 4vw}
+  .office h2{font-size:2.6rem}
+  .wall{grid-template-columns:repeat(2,1fr)}
+  .budget{grid-template-columns:1fr}
+  .statement{grid-template-columns:1fr;text-align:center;padding-block:5rem}
+  .statement .l{text-align:center}
+  .statement .ph{order:-1}
+  .story{grid-template-columns:1fr;padding-bottom:0}
+  .story h2{font-size:2.8rem}
+  .story .letter{font-size:1.2rem}
+  .delivery{grid-template-columns:1fr;padding-top:7rem}
+  .rates .place,.rates b{font-size:1.45rem}
+  .front{height:70vw}
+  footer{grid-template-columns:1fr}
+  footer .addr{font-size:2.2rem}
+  footer .fine{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<p class="notice">Order by 6 pm for same-day delivery across the GTA. Free Oakville delivery on orders over $150.</p>
+
+<nav aria-label="Main">
+  <a href="#top"><img class="logo" src="img/logo.png" alt="EE Floral & Juice Bar" width="994" height="576"></a>
+  <ul>
+    <li><a href="#juice">Juice</a></li>
+    <li><a href="#flowers">Flowers</a></li>
+    <li><a href="#office">Office orders</a></li>
+    <li><a href="#delivery">Delivery</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <a class="call" href="tel:+12893008772">Call or text to order</a>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="halves">
+      <a class="half j" href="#juice"><img src="img/j-heartbeet.webp" alt="A bottle of Heartbeet juice with beets, apples and pineapple" fetchpriority="high"><span>Juice menu</span></a>
+      <a class="half f" href="#flowers"><img src="img/f-crimsonromance.webp" alt="A bouquet of red roses and ivory spray roses held against a brick wall"><span>Flowers</span></a>
+      <div class="seam" aria-hidden="true"><img src="img/logo.png" alt="" width="994" height="576"></div>
+    </div>
+    <div class="hero-text">
+      <h1>Fresh juice and fresh flowers, under one sign on Lakeshore.</h1>
+      <div>
+        <p>Juice pressed in front of you with no added sugar. Bouquets tied by hand. 315 Lakeshore Rd E, downtown Oakville.</p>
+        <a class="call" href="tel:+12893008772">Call or text to order</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="juice" id="juice" aria-labelledby="juice-h">
+    <div class="wrap juice-head rise">
+      <div>
+        <h2 id="juice-h">Juice menu</h2>
+        <p>Cold-pressed from 100% fruit and vegetables. No added sugar, no added ice. By the cup at the bar, or bottled to take home.</p>
+      </div>
+      <div class="arrows">
+        <button type="button" data-dir="-1" aria-label="Previous juices">&larr;</button>
+        <button type="button" data-dir="1" aria-label="Next juices">&rarr;</button>
+      </div>
+    </div>
+    <div class="shelf" tabindex="0" aria-label="Juice menu, scrolls sideways">
+      <article class="bottle"><div class="ph"><img loading="lazy" src="img/j-heartbeet.webp" alt="Heartbeet juice"></div><div class="tx"><h3>Heartbeet</h3><p class="ing">Apple, pineapple, beet</p><p class="sizes"><span>32 oz <b>$30</b></span><span>64 oz <b>$58</b></span></p></div></article>
+      <article class="bottle"><div class="ph"><img loading="lazy" src="img/j-gardenglow.webp" alt="Garden Glow juice"></div><div class="tx"><h3>Garden Glow</h3><p class="ing">Celery, apple, pineapple</p><p class="sizes"><span>32 oz <b>$28</b></span><span>64 oz <b>$56</b></span></p></div></article>
+      <article class="bottle"><div class="ph"><img loading="lazy" src="img/j-rosemelon.webp" alt="Rosé Melon juice"></div><div class="tx"><h3>Rosé Melon</h3><p class="ing">Watermelon, lime</p><p class="sizes"><span>32 oz <b>$28</b></span><span>64 oz <b>$56</b></span></p></div></article>
+      <article class="bottle"><div class="ph"><img loading="lazy" src="img/j-sunshine.webp" alt="Sunshine juice"></div><div class="tx"><h3>Sunshine</h3><p class="ing">Apple, carrot, ginger</p><p class="sizes"><span>32 oz <b>$28</b></span><span>64 oz <b>$56</b></span></p></div></article>
+      <article class="bottle"><div class="ph"><img loading="lazy" src="img/j-sunkissed.webp" alt="Sun Kissed orange juice"></div><div class="tx"><h3>Sun Kissed</h3><p class="ing">Orange</p><p class="sizes"><span>32 oz <b>$22</b></span><span>64 oz <b>$40</b></span></p></div></article>
+      <article class="bottle"><div class="ph"><img loading="lazy" src="img/j-ruby.webp" alt="Ruby Bloom pomegranate juice"></div><div class="tx"><h3>Ruby Bloom</h3><p class="ing">Pomegranate</p><p class="sizes"><span>32 oz <b>$60</b></span><span>64 oz <b>$115</b></span></p></div></article>
+      <article class="bottle"><div class="ph"><img loading="lazy" src="img/j-grape.webp" alt="Green grape juice"></div><div class="tx"><h3>Green Grape</h3><p class="ing">Green grapes</p><p class="sizes"><span>32 oz <b>$60</b></span><span>64 oz <b>$115</b></span></p></div></article>
+      <article class="bottle"><div class="ph"><img loading="lazy" src="img/j-pineapple.webp" alt="Pineapple juice"></div><div class="tx"><h3>Pineapple</h3><p class="ing">Pineapple</p><p class="sizes"><span>32 oz <b>$25</b></span><span>64 oz <b>$48</b></span></p></div></article>
+      <article class="bottle"><div class="ph"><img loading="lazy" src="img/j-apple.webp" alt="Apple juice"></div><div class="tx"><h3>Apple</h3><p class="ing">Apple</p><p class="sizes"><span>32 oz <b>$22</b></span><span>64 oz <b>$40</b></span></p></div></article>
+      <article class="bottle"><div class="ph"><img loading="lazy" src="img/j-beet.webp" alt="Beet juice"></div><div class="tx"><h3>Beet</h3><p class="ing">Beet</p><p class="sizes"><span>32 oz <b>$24</b></span><span>64 oz <b>$45</b></span></p></div></article>
+      <article class="bottle"><div class="ph"><img loading="lazy" src="img/j-carrot.webp" alt="Carrot juice"></div><div class="tx"><h3>Carrot</h3><p class="ing">Carrot</p><p class="sizes"><span>32 oz <b>$20</b></span><span>64 oz <b>$35</b></span></p></div></article>
+    </div>
+    <div class="wrap">
+      <div class="mini rise">
+        <h3>Can't pick one? Get the mini pack.</h3>
+        <span>8 oz bottles, mixed flavours</span>
+        <span>4 for $28</span><span>6 for $40</span><span>12 for $80</span><span>24 for $150</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="office" id="office" aria-labelledby="office-h">
+    <div class="ph"><img loading="lazy" src="img/j-holiday.webp" alt="Juice bottles laid out in the shape of a Christmas tree on red"></div>
+    <div class="panel">
+      <h2 id="office-h">Juice for the office party</h2>
+      <p>Bottled for corporate lunches, client gifts and holiday dinners. The more bottles, the lower the price per bottle.</p>
+      <form class="picker" onsubmit="return false">
+        <label for="bottles">How many bottles?</label>
+        <input id="bottles" type="range" min="0" max="10" step="1" value="4" aria-describedby="bottle-out">
+        <div class="readout" id="bottle-out" aria-live="polite"><span class="n">40</span><span><span class="t">bottles for $300</span><br><span class="each">$7.50 a bottle</span></span></div>
+      </form>
+      <a class="call" href="tel:+12893008772">Call or text to order</a>
+      <p class="platters">Fresh fruit platters too: small, serves 6 to 8, $98. Medium, serves 10 to 12, $172. Large, serves 12 to 16, $256.</p>
+    </div>
+  </section>
+
+  <section class="flowers" id="flowers" aria-labelledby="flowers-h">
+    <div class="wrap rise">
+      <h2 id="flowers-h">Flowers</h2>
+      <p>Hand-tied bouquets in standard, deluxe and premium sizes. The prices here are for the standard size.</p>
+    </div>
+    <div class="wall">
+      <figure><img loading="lazy" src="img/f-petal.webp" alt="Petal Perfection bouquet"><figcaption><b>Petal Perfection</b><span>$115</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/f-goldenhour.webp" alt="Golden Hour bouquet"><figcaption><b>Golden Hour</b><span>$100</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/f-noel.webp" alt="Noël in Pink bouquet"><figcaption><b>Noël in Pink</b><span>$85</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/f-lavendergrace.webp" alt="Lavender Grace bouquet"><figcaption><b>Lavender Grace</b><span>$100</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/f-blushingmeadow.webp" alt="Blushing Meadow bouquet"><figcaption><b>Blushing Meadow</b><span>$95</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/f-crimsonwinter.webp" alt="Crimson Winter Elegance bouquet"><figcaption><b>Crimson Winter</b><span>$75</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/f-goldenglow.webp" alt="The Golden Glow bouquet"><figcaption><b>The Golden Glow</b><span>$85</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/f-blushgarden.webp" alt="The Blush Garden bouquet"><figcaption><b>The Blush Garden</b><span>$110</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/f-blushpassion.webp" alt="Blush and Passion bouquet"><figcaption><b>Blush &amp; Passion</b><span>$250</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/f-pinkreverie.webp" alt="The Pink Reverie bouquet"><figcaption><b>The Pink Reverie</b><span>$85</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/f-lavenderblush.webp" alt="The Lavender Blush bouquet"><figcaption><b>The Lavender Blush</b><span>$105</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/f-crimsonromance.webp" alt="Crimson Romance bouquet"><figcaption><b>Crimson Romance</b><span>$115</span></figcaption></figure>
+    </div>
+    <div class="wrap budget rise">
+      <div>
+        <h3>Or give us a budget.</h3>
+        <p>Pick an amount and the florist designs around the freshest stems in the shop that day.</p>
+      </div>
+      <div>
+        <div class="chips" role="radiogroup" aria-label="Budget">
+          <label><input type="radio" name="budget" value="75"><span>$75</span></label>
+          <label><input type="radio" name="budget" value="100" checked><span>$100</span></label>
+          <label><input type="radio" name="budget" value="150"><span>$150</span></label>
+          <label><input type="radio" name="budget" value="200"><span>$200</span></label>
+          <label><input type="radio" name="budget" value="300"><span>$300</span></label>
+          <label><input type="radio" name="budget" value="500"><span>$500</span></label>
+          <label><input type="radio" name="budget" value="1000"><span>$1,000</span></label>
+        </div>
+        <p class="budget-out" id="budget-out" aria-live="polite">A $100 arrangement, designed on the day. Text us the occasion and a colour you love.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement" aria-labelledby="maison-h">
+    <div class="l rise">
+      <p class="big">250+ roses</p>
+      <small>Blush, peach and ivory, in a woven basket</small>
+    </div>
+    <div class="ph"><img loading="lazy" src="img/f-maison.webp" alt="Maison Rose: a dome of more than 250 pink and ivory roses in a woven basket"></div>
+    <div class="r rise">
+      <h2 class="big" id="maison-h">Maison Rose</h2>
+      <small>$1,250, made to order</small>
+    </div>
+    <p class="more">Also made to order: Crimson Grandeur, 200 red roses, $1,350. The Royal Letter, 150 red roses with an initial set in white roses, $800.</p>
+  </section>
+
+  <section class="story" aria-labelledby="story-h">
+    <div class="rise">
+      <h2 id="story-h">Two siblings. One little dream.</h2>
+      <div class="letter">
+        <p>The name &ldquo;EE&rdquo; comes from both of our names, but to us, it represents more than just two letters. It represents something we&rsquo;ve built together.</p>
+        <p>Whether you&rsquo;re stopping by for a juice, picking up flowers for someone special, or just looking for something to brighten your day, we hope there&rsquo;s always a reason to visit.</p>
+        <p class="sig">Ema &amp; Emanuel</p>
+      </div>
+    </div>
+    <div class="ph"><img loading="lazy" src="img/hero-a.webp" alt="Inside the shop: plants, orchids and wrapped bouquets by the front window"></div>
+  </section>
+
+  <section class="delivery" id="delivery" aria-labelledby="delivery-h">
+    <div class="rise">
+      <h2 id="delivery-h">Delivery &amp; pickup</h2>
+      <p class="note">Every day of the year, 9 am to 9 pm. Order by 6 pm for same-day. If nobody's home, we leave it with the concierge or on the porch.</p>
+    </div>
+    <ul class="rates">
+      <li><span class="place">Pickup at the shop<small>Give us 3 hours' notice</small></span><i></i><b>Free</b></li>
+      <li><span class="place">Oakville<small>Free on orders over $150</small></span><i></i><b>$15</b></li>
+      <li><span class="place">Mississauga &amp; Burlington</span><i></i><b>$20</b></li>
+      <li><span class="place">Toronto<small>Including Etobicoke, North York, East York and Scarborough</small></span><i></i><b>$25</b></li>
+      <li><span class="place">Hamilton<small>Including Ancaster and Dundas</small></span><i></i><b>$28</b></li>
+    </ul>
+  </section>
+  <figure class="front" id="visit"><img loading="lazy" src="img/hero-b.webp" alt="The EE Florals & Juice Bar storefront on Lakeshore Road East, with its blue sign over the windows"></figure>
+</main>
+
+<footer>
+  <div>
+    <p class="addr"><a href="https://maps.google.com/?q=315+Lakeshore+Rd+E,+Oakville,+ON+L6J+1J3">315 Lakeshore Rd E<br>Oakville, ON</a></p>
+    <img class="logo" src="img/logo.png" alt="EE Floral & Juice Bar" width="994" height="576" loading="lazy">
+  </div>
+  <div>
+    <h3>Order</h3>
+    <ul>
+      <li><a href="tel:+12893008772">289-300-8772</a>, call or text</li>
+      <li><a href="mailto:eefloralsandjuice@gmail.com">eefloralsandjuice@gmail.com</a></li>
+    </ul>
+  </div>
+  <div>
+    <h3>Also by Ema</h3>
+    <p>Ema Florals, 384 Kerr St, Oakville. Voted best florist in Oakville at the 2026 Canadian Choice Awards.</p>
+  </div>
+  <div class="fine">
+    <span>&copy; 2026 EE Florals &amp; Juice Bar</span>
+    <span>Not happy with an order? Email us a photo within 24 hours and we'll make it right.</span>
+  </div>
+</footer>
+
+<script>
+// Office picker: the real price tiers from the shop's holiday package.
+const tiers = [[10,85],[15,120],[20,160],[25,195],[30,230],[35,265],[40,300],[45,335],[50,370],[75,555],[100,725]];
+const range = document.getElementById('bottles'), out = document.getElementById('bottle-out');
+const showTier = () => {
+  const [n, p] = tiers[range.value];
+  out.innerHTML = `<span class="n">${n}</span><span><span class="t">bottles for $${p}</span><br><span class="each">$${(p / n).toFixed(2)} a bottle</span></span>`;
+};
+range.addEventListener('input', showTier);
+showTier();
+
+// Budget chips
+const budgetOut = document.getElementById('budget-out');
+document.querySelectorAll('input[name=budget]').forEach(r => r.addEventListener('change', () => {
+  budgetOut.textContent = `A $${Number(r.value).toLocaleString()} arrangement, designed on the day. Text us the occasion and a colour you love.`;
+}));
+
+// Shelf arrows scroll one bottle at a time
+const shelf = document.querySelector('.shelf');
+document.querySelectorAll('.arrows button').forEach(b => b.addEventListener('click', () => {
+  shelf.scrollBy({ left: b.dataset.dir * shelf.querySelector('.bottle').offsetWidth, behavior: 'smooth' });
+}));
+
+// Sections settle in as they arrive
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: 0.15 });
+document.querySelectorAll('.rise').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
